@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 
 type Run = { id: string; task_id: string; status: string; score?: number };

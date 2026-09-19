@@ -4,6 +4,7 @@
 /exports
 apps/web/node_modules
 apps/web/.next
+apps/web/next-env.d.ts
 .env
 *.log
 .DS_Store
