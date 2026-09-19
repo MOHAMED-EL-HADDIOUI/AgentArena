@@ -1,0 +1,21 @@
+[package]
+name = "arena-scheduler"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+arena-core = { path = "../arena-core" }
+arena-runner = { path = "../arena-runner" }
+arena-environment = { path = "../arena-environment" }
+arena-events = { path = "../arena-events" }
+arena-storage = { path = "../arena-storage" }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+tracing = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+async-trait = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+uuid = { workspace = true }
+futures = { workspace = true }

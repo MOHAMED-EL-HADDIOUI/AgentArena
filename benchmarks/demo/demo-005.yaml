@@ -1,0 +1,18 @@
+version: "1"
+task:
+  id: demo-005
+  title: Python toolchain works
+  category: coding
+  difficulty: easy
+environment:
+  image: agentarena/demo-python:latest
+prompt: |
+  Verify python runs in the sandbox.
+limits:
+  timeout_seconds: 60
+evaluation:
+  commands:
+    - python --version
+  checks:
+    - type: file_exists
+      path: src/math_utils.py

@@ -1,0 +1,21 @@
+version: "1"
+task:
+  id: demo-001
+  title: Fix broken add function
+  category: debugging
+  difficulty: easy
+environment:
+  image: agentarena/demo-python:latest
+prompt: |
+  Find and fix the bug in src/math_utils.py so add(1,2)==3.
+constraints:
+  modify_tests: false
+  add_dependencies: false
+limits:
+  timeout_seconds: 120
+evaluation:
+  commands:
+    - python -c "import src.math_utils; assert src.math_utils.add(1,2)==3"
+  checks:
+    - type: file_exists
+      path: src/math_utils.py

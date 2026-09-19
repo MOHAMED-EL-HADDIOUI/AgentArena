@@ -1,0 +1,26 @@
+[package]
+name = "arena-runner"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+arena-core = { path = "../arena-core" }
+arena-task = { path = "../arena-task" }
+arena-agent = { path = "../arena-agent" }
+arena-environment = { path = "../arena-environment" }
+arena-evaluator = { path = "../arena-evaluator" }
+arena-events = { path = "../arena-events" }
+arena-artifacts = { path = "../arena-artifacts" }
+arena-observability = { path = "../arena-observability" }
+arena-storage = { path = "../arena-storage" }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+tracing = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+async-trait = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+futures = { workspace = true }

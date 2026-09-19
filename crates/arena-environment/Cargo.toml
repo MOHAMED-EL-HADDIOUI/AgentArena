@@ -1,0 +1,18 @@
+[package]
+name = "arena-environment"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+arena-core = { path = "../arena-core" }
+arena-events = { path = "../arena-events" }
+tokio = { workspace = true }
+bollard = { workspace = true }
+tracing = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+async-trait = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+futures = { workspace = true }
+uuid = { workspace = true }

@@ -1,0 +1,18 @@
+version: "1"
+task:
+  id: demo-fail-003
+  title: Intentional failure (agent + eval fail)
+  category: debugging
+  difficulty: easy
+environment:
+  image: agentarena/demo-python:latest
+prompt: |
+  This task is designed to fail to prove failing runs work.
+limits:
+  timeout_seconds: 60
+evaluation:
+  commands:
+    - python -c "import sys; sys.exit(1)"
+  checks:
+    - type: file_exists
+      path: src/math_utils.py

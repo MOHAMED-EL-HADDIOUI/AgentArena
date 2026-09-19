@@ -1,0 +1,33 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --workspace -- -D warnings
+      - run: cargo test --workspace
+      - run: cargo build --workspace
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --prefix apps/web
+      - run: npm run build --prefix apps/web
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [rust]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo run -p arena-cli -- init
+      - run: cargo run -p arena-cli -- task validate benchmarks/demo/demo-001.yaml
+      - run: cargo run -p arena-cli -- run --agent demo --task benchmarks/demo/demo-001.yaml
+      - run: cargo run -p arena-cli -- run --agent demo --task benchmarks/demo/demo-fail-003.yaml || true

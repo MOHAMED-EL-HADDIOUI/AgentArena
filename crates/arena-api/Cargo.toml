@@ -1,0 +1,35 @@
+[package]
+name = "arena-api"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "arena-api"
+path = "src/main.rs"
+
+[dependencies]
+arena-core = { path = "../arena-core" }
+arena-task = { path = "../arena-task" }
+arena-agent = { path = "../arena-agent" }
+arena-runner = { path = "../arena-runner" }
+arena-scheduler = { path = "../arena-scheduler" }
+arena-storage = { path = "../arena-storage" }
+arena-events = { path = "../arena-events" }
+arena-environment = { path = "../arena-environment" }
+arena-artifacts = { path = "../arena-artifacts" }
+arena-observability = { path = "../arena-observability" }
+axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+dotenvy = { workspace = true }
+envy = { workspace = true }
+futures = { workspace = true }
+tokio-stream = { workspace = true }

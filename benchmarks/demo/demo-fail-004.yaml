@@ -1,0 +1,18 @@
+version: "1"
+task:
+  id: demo-fail-004
+  title: Missing file assertion fails
+  category: coding
+  difficulty: easy
+environment:
+  image: agentarena/demo-python:latest
+prompt: |
+  This task checks for a file that will never exist.
+limits:
+  timeout_seconds: 60
+evaluation:
+  commands:
+    - python --version
+  checks:
+    - type: file_exists
+      path: does/not/exist.txt

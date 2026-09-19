@@ -1,0 +1,18 @@
+version: "1"
+task:
+  id: demo-002
+  title: Source file must exist
+  category: coding
+  difficulty: easy
+environment:
+  image: agentarena/demo-python:latest
+prompt: |
+  Ensure src/math_utils.py exists and python runs.
+limits:
+  timeout_seconds: 60
+evaluation:
+  commands:
+    - python --version
+  checks:
+    - type: file_exists
+      path: src/math_utils.py

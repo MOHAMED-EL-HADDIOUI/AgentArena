@@ -1,0 +1,9 @@
+/target
+/artifacts
+/work
+/exports
+apps/web/node_modules
+apps/web/.next
+.env
+*.log
+.DS_Store
